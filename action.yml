@@ -1,0 +1,16 @@
+name: Pinned checkout
+description: ''
+
+inputs:
+  fetch-depth:
+    description: "The checkout depth to pass on to actions/checkout"
+    required: true
+    default: 1
+
+runs:
+  using: "composite"
+  steps:
+    - name: Checkout git repo
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      with:
+        fetch-depth: ${{ inputs.fetch-depth }}
